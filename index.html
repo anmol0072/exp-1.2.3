@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Draw Circles</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .container {
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        width: 500px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+
+    .top {
+        display: flex;
+        justify-content: flex-start;
+        margin-bottom: 10px;
+    }
+
+    button {
+        background: #2d7dff;
+        color: white;
+        border: none;
+        padding: 8px 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    .box {
+        border: 2px dashed #ccc;
+        height: 300px;
+        border-radius: 10px;
+        position: relative;
+        margin-top: 10px;
+    }
+
+    .circle {
+        width: 14px;
+        height: 14px;
+        background: #2d7dff;
+        border-radius: 50%;
+        position: absolute;
+    }
+
+    .count {
+        margin-top: 15px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="top">
+        <button onclick="undo()">Undo</button>
+    </div>
+
+    <div class="box" id="box"></div>
+
+    <div class="count">
+        Circles drawn: <span id="count">0</span>
+    </div>
+</div>
+
+<script>
+    const box = document.getElementById("box");
+    const countText = document.getElementById("count");
+    let circles = [];
+
+    box.addEventListener("click", function (e) {
+        const circle = document.createElement("div");
+        circle.className = "circle";
+
+        const rect = box.getBoundingClientRect();
+        circle.style.left = (e.clientX - rect.left - 7) + "px";
+        circle.style.top = (e.clientY - rect.top - 7) + "px";
+
+        box.appendChild(circle);
+        circles.push(circle);
+        countText.innerText = circles.length;
+    });
+
+    function undo() {
+        if (circles.length > 0) {
+            const last = circles.pop();
+            box.removeChild(last);
+            countText.innerText = circles.length;
+        }
+    }
+</script>
+
+</body>
+</html>
